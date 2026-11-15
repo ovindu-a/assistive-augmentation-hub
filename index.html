@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistive Augmentation Hub</title>
+<meta name="description" content="Assistive Augmentation Hub for Disability Innovation, Sri Lanka. Technology that helps people with disabilities live, learn, work and play in an inclusive society.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a bold editorial band per section (GDI Hub style), deep indigo ground with a saffron accent; body set in Atkinson Hyperlegible, a typeface designed for low-vision readers. */
+:root{
+  --ink:#16153a;
+  --paper:#f7f6f2;
+  --surface:#ffffff;
+  --muted:#55546f;
+  --line:#dcdae6;
+  --brand:#2b2580;
+  --brand-ink:#ffffff;
+  --accent:#f0a020;
+  --accent-ink:#1b1400;
+  --tint:#ecebf7;
+  --display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, "Segoe UI", sans-serif;
+  --fs:1.0625rem;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#eceaf8; --paper:#111027; --surface:#1a1937; --muted:#b4b2cc; --line:#34325a;
+    --brand:#8f88ff; --brand-ink:#0f0d2a; --accent:#ffb53d; --accent-ink:#1b1400; --tint:#221f48;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#eceaf8; --paper:#111027; --surface:#1a1937; --muted:#b4b2cc; --line:#34325a;
+  --brand:#8f88ff; --brand-ink:#0f0d2a; --accent:#ffb53d; --accent-ink:#1b1400; --tint:#221f48;
+  color-scheme:dark;
+}
+html.big{--fs:1.25rem}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:var(--fs);line-height:1.6}
+img{max-width:100%}
+a{color:var(--brand);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:10px 16px;font-weight:700;z-index:10}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mark{width:44px;height:44px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.logo b{font-family:var(--display);font-size:1.1rem;display:block;line-height:1.1}
+.logo small{color:var(--muted);font-size:.8rem}
+nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 10px;border-radius:6px}
+nav.main a:hover{background:var(--tint)}
+.tsize{border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 .9rem var(--body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tsize[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{background:var(--brand);color:var(--brand-ink);padding:clamp(48px,8vw,96px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end}
+.kicker{font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;opacity:.85}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;letter-spacing:-.025em;margin:14px 0 10px}
+.hero .sub{font-family:var(--display);font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:500;color:var(--accent)}
+.hero .vision{margin-top:24px;max-width:60ch;font-size:1.15em}
+.motto{border-left:4px solid var(--accent);padding:4px 0 4px 20px;display:grid;gap:4px}
+.motto span{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05}
+.motto em{font-style:normal;opacity:.85;margin-top:10px;font-size:.95em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{border:2px solid currentColor;color:inherit}
+
+section{padding:clamp(56px,8vw,96px) 0}
+.sec-head{display:grid;grid-template-columns:240px 1fr;gap:32px;margin-bottom:40px;align-items:start}
+.sec-head .tag{font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;color:var(--muted);padding-top:12px;border-top:4px solid var(--accent)}
+.sec-head p.lede{margin-top:14px;color:var(--muted);max-width:62ch;font-size:1.08em}
+
+/* approach */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:10px;align-content:start}
+.step .n{font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--brand);line-height:1}
+.step p{color:var(--muted)}
+
+/* matrix */
+.alt{background:var(--tint)}
+.matrix-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+table.matrix{border-collapse:collapse;width:100%;min-width:760px}
+.matrix th,.matrix td{border-bottom:1px solid var(--line);padding:14px 12px;text-align:left}
+.matrix thead th{font-family:var(--display);font-size:.92rem;vertical-align:bottom;background:var(--surface)}
+.matrix thead th.thrust{writing-mode:vertical-rl;transform:rotate(180deg);height:190px;padding:12px 8px;text-align:left;font-weight:700}
+.matrix tbody th{font-weight:700;width:300px}
+.matrix td{text-align:center}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--brand)}
+.dot.next{background:transparent;border:2px solid var(--brand)}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:.92em;align-items:center}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+
+/* flagship */
+.flag{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.flag p{max-width:58ch}
+.flag ul{margin:16px 0 0;padding-left:20px;display:grid;gap:6px}
+.chat{background:var(--brand);color:var(--brand-ink);border-radius:18px;padding:26px;display:grid;gap:12px}
+.chat .msg{max-width:85%;padding:10px 14px;border-radius:14px;line-height:1.4}
+.chat .u{justify-self:end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}
+.chat .a{background:rgba(255,255,255,.14);border-bottom-left-radius:4px}
+:root[data-theme="dark"] .chat .a{background:rgba(0,0,0,.18)}
+.chat .who{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.8;display:block;margin-bottom:2px}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:12px;grid-template-rows:auto auto 1fr auto;border-top:6px solid var(--brand)}
+.proj .code{font-family:var(--display);font-weight:800;color:var(--brand);font-size:.9rem;letter-spacing:.04em}
+.proj p{color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.chip.live{background:var(--accent);color:var(--accent-ink)}
+.proj .team{font-size:.9em;border-top:1px solid var(--line);padding-top:12px}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.person{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.person b{display:block;line-height:1.25}
+.person small{color:var(--muted);font-size:.85rem;line-height:1.3;display:block}
+.group-title{font-family:var(--display);font-weight:700;font-size:1.1rem;margin:32px 0 14px}
+.group-title:first-of-type{margin-top:0}
+
+/* network */
+.net{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.net .col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.net ul{margin:12px 0 0;padding-left:20px;display:grid;gap:6px}
+.unis{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.uni{background:var(--surface);border:2px solid var(--brand);color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px}
+
+/* involve */
+.involve{background:var(--ink);color:var(--paper)}
+.involve .sec-head .tag{color:var(--paper);opacity:.75}
+.involve .sec-head p.lede{color:var(--paper);opacity:.8}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.way{border:1px solid rgba(127,127,160,.45);border-radius:14px;padding:26px;display:grid;gap:10px;align-content:start}
+.way h3{color:var(--accent)}
+.contact{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92em}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap,.flag,.sec-head{grid-template-columns:1fr}
+  .steps,.net,.ways{grid-template-columns:1fr}
+  .sec-head{gap:16px}
+}
+@media (max-width:640px){
+  nav.main{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}
+  nav.main a{white-space:nowrap}
+  header.site{position:static}
+  .tsize{position:absolute;top:18px;right:16px}
+  .bar{position:relative;padding-right:120px}
+  .logo small{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Assistive Augmentation Hub, home">
+      <span class="mark" aria-hidden="true">AA</span>
+      <span><b>Assistive Augmentation Hub</b><small>for Disability Innovation · Sri Lanka</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#focus">Focus areas</a>
+      <a href="#projects">Projects</a>
+      <a href="#people">People</a>
+      <a href="#network">Network</a>
+      <a href="#involve">Get involved</a>
+    </nav>
+    <button class="tsize" id="tsize" type="button" aria-pressed="false">Larger text</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Sri Lanka · Est. 2026</p>
+      <h1 id="hero-title">Assistive Augmentation Hub</h1>
+      <p class="sub">for Disability Innovation</p>
+      <p class="vision">We develop technology interventions that enable people with disabilities to live, learn, work and play in an inclusive society.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See our projects</a>
+        <a class="btn ghost" href="#involve">Partner with us</a>
+      </div>
+    </div>
+    <div class="motto" aria-label="Our motto">
+      <span>Think big.</span>
+      <span>Start small.</span>
+      <span>Start now.</span>
+      <em>A community of practice across Sri Lankan universities, schools and disability organisations.</em>
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">Who we are</p>
+      <div>
+        <h2 id="about-title">A national effort, built one project at a time</h2>
+        <p class="lede">The Assistive Augmentation Hub brings researchers, students and the disability community together to build novel technologies that help people with disabilities join the workforce and live independently.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>Kick-start with projects</h3>
+        <p>Begin with focused projects that show tangible results for real users, starting with students with visual impairments.</p>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>Build local capacity</h3>
+        <p>Grow Sri Lanka's ecosystem through internships, faculty exchanges and PhD scholarships with leading universities.</p>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>Snowball into a national centre</h3>
+        <p>Grow into a National Centre of Excellence for Assistive Augmentation, backed by an endowment fund for long-term stability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="focus" aria-labelledby="focus-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">Focus areas</p>
+      <div>
+        <h2 id="focus-title">Three communities, six research thrusts</h2>
+        <p class="lede">Every project sits where a community's needs meet one or more of our research strengths. We start with students with visual impairments and widen from there.</p>
+      </div>
+    </div>
+    <div class="matrix-scroll" role="region" aria-label="Thematic areas by research thrust" tabindex="0">
+      <table class="matrix">
+        <caption class="sr">Thematic areas and research thrusts</caption>
+        <thead>
+          <tr>
+            <th scope="col">Thematic area</th>
+            <th scope="col" class="thrust">Computer Vision</th>
+            <th scope="col" class="thrust">Agentic AI</th>
+            <th scope="col" class="thrust">Multimodal Signal Processing</th>
+            <th scope="col" class="thrust">Science of Learning</th>
+            <th scope="col" class="thrust">Situated Participatory Design</th>
+            <th scope="col" class="thrust">Privacy, Safety &amp; Ethics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Students with visual impairments</th>
+            <td><span class="dot" role="img" aria-label="Active"></span></td>
+            <td><span class="dot" role="img" aria-label="Active"></span></td>
+            <td><span class="dot" role="img" aria-label="Active"></span></td>
+            <td><span class="dot" role="img" aria-label="Active"></span></td>
+            <td><span class="dot" role="img" aria-label="Active"></span></td>
+            <td><span class="dot" role="img" aria-label="Active"></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Students with hearing impairments</th>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Students with autism</th>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+            <td><span class="dot next" role="img" aria-label="Planned"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend"><span><span class="dot" aria-hidden="true"></span> Active projects</span><span><span class="dot next" aria-hidden="true"></span> Next phase</span></p>
+  </div>
+</section>
+
+<section id="flagship" aria-labelledby="flag-title">
+  <div class="wrap flag">
+    <div>
+      <p class="kicker" style="color:var(--muted)">Flagship · AiSee</p>
+      <h2 id="flag-title" style="margin-top:10px">A wearable companion for learning on the go</h2>
+      <p style="margin-top:16px">Our first projects build on AiSee, a wearable conversational companion that helps students with visual impairments reach their learning materials wherever they are.</p>
+      <ul>
+        <li>Captures and extracts visual information from books and surroundings</li>
+        <li>Seamless voice interaction, with Sinhala and Tamil support on the way</li>
+        <li>Built on a common, affordable wearable accessory</li>
+      </ul>
+    </div>
+    <div class="chat" role="group" aria-label="Example conversation with AiSee">
+      <p class="msg u"><span class="who">Student</span>Hey AiSee, is this my history book?</p>
+      <p class="msg a"><span class="who">AiSee</span>Yes, this is it.</p>
+      <p class="msg u"><span class="who">Student</span>Does this have information about Thomas Dunman?</p>
+      <p class="msg a"><span class="who">AiSee</span>Yes, his name is in the chapter on Law and Order.</p>
+      <p class="msg u"><span class="who">Student</span>Tell me more about him.</p>
+      <p class="msg a"><span class="who">AiSee</span>In 1843 he became the first full-time Superintendent of Police in Singapore.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="projects" aria-labelledby="proj-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">Our work</p>
+      <div>
+        <h2 id="proj-title">Seed projects</h2>
+        <p class="lede">Six projects are under way across our partner universities. Each one is co-designed with the people who will use it and tested with them in schools and on campus.</p>
+      </div>
+    </div>
+    <div class="projects">
+      <article class="proj">
+        <span class="code">PROJECT 1</span>
+        <h3>AiSee for textbooks</h3>
+        <p>Lets blind students find and listen to their textbooks through AiSee, using the Nenasa learning platform as the content backend.</p>
+        <div class="chips"><span class="chip live">Piloting with a school for the blind</span><span class="chip">Visual impairment</span></div>
+        <p class="team">Lead: Ovindu Athukorala</p>
+      </article>
+      <article class="proj">
+        <span class="code">PROJECT 1A</span>
+        <h3>Textbook page detection</h3>
+        <p>Recognises which textbook and page a student is holding, so AiSee can open the right lesson instantly.</p>
+        <div class="chips"><span class="chip">Computer vision</span><span class="chip">Visual impairment</span></div>
+        <p class="team">Shazna Isthikar, Dr. Uthaya</p>
+      </article>
+      <article class="proj">
+        <span class="code">PROJECT 2</span>
+        <h3>Braille training</h3>
+        <p>An interactive system that helps learners practise Braille with simplified, robust worksheets.</p>
+        <div class="chips"><span class="chip">Science of learning</span><span class="chip">Visual impairment</span></div>
+        <p class="team">Dr. Sandareka and student team</p>
+      </article>
+      <article class="proj">
+        <span class="code">PROJECT 3</span>
+        <h3>AiSee for everyday information</h3>
+        <p>General information access through AiSee: reading signs, documents and surroundings on demand.</p>
+        <div class="chips"><span class="chip live">Piloting with 10 blind undergraduates</span><span class="chip">Agentic AI</span></div>
+        <p class="team">Shaveen Silva, Ravindu, Jayampathi</p>
+      </article>
+      <article class="proj">
+        <span class="code">PROJECT 3A</span>
+        <h3>Sinhala and Tamil support</h3>
+        <p>Brings AiSee's general information access to Sri Lanka's national languages, so every student can use it in their own language.</p>
+        <div class="chips"><span class="chip">Multimodal signal processing</span><span class="chip">Language inclusion</span></div>
+        <p class="team">Vidura</p>
+      </article>
+      <article class="proj">
+        <span class="code">PROJECT 4</span>
+        <h3>AiSee for taxi booking</h3>
+        <p>Independent mobility: lets blind users book and identify a ride through AiSee. Developed at UCSC.</p>
+        <div class="chips"><span class="chip">Mobility</span><span class="chip">Visual impairment</span></div>
+        <p class="team">Dr. Kasun Karunanayake and student team</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="people" aria-labelledby="people-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">People</p>
+      <div>
+        <h2 id="people-title">The community of practice</h2>
+        <p class="lede">Engineers, researchers and academics from Sri Lankan universities, mentored by the Augmented Human Lab. We meet monthly to share progress, get feedback and plan for impact and publication.</p>
+      </div>
+    </div>
+
+    <h3 class="group-title">Researchers and engineers</h3>
+    <div class="people">
+      <div class="person"><span class="av" aria-hidden="true">OA</span><span><b>Ovindu Athukorala</b><small>Programme coordinator · Project 1 · BEng, Moratuwa</small></span></div>
+      <div class="person"><span class="av" aria-hidden="true">SS</span><span><b>Shaveen Silva</b><small>Project 3 · BEng, Moratuwa</small></span></div>
+      <div class="person"><span class="av" aria-hidden="true">SI</span><span><b>Shazna Isthikar</b><small>Project 1A · MPhil, Moratuwa</small></span></div>
+      <div class="person"><span class="av" aria-hidden="true">V</span><span><b>Vidura</b><small>Project 3A</small></span></div>
+      <div class="person"><span class="av" aria-hidden="true">R</span><span><b>Ravindu</b><small>Project 3</small></span></div>
+      <div class="person"><span class="av" aria-hidden="true">J</span><span><b>Jayampathi</b><small>Project 3</small></span></div>
+    </div>
+
+    <h3 class="group-title">Faculty</h3>
+    <div class="people">
+      <div class="person"><span class="av" aria-hidden="true">KK</span><span><b>Dr. Kasun Karunanayake</b><small>Project 4 · UCSC</small></span></div>
+      <div class="person"><span class="av" aria-hidden="true">U</span><span><b>Dr. Uthaya</b><small>Project 1A</small></span></div>
+      <div class="person"><span class="av" aria-hidden="true">S</span><span><b>Dr. Sandareka</b><small>Project 2</small></span></div>
+    </div>
+
+    <h3 class="group-title">Mentors from the Augmented Human Lab</h3>
+    <div class="people">
+      <div class="person"><span class="av" aria-hidden="true">SN</span><span><b>Suranga Nanayakkara</b><small>Founder · Augmented Human Lab, NUS</small></span></div>
+      <div class="person"><span class="av" aria-hidden="true">Y</span><span><b>Yasith</b><small>Augmented Human Lab</small></span></div>
+      <div class="person"><span class="av" aria-hidden="true">E</span><span><b>Elen</b><small>Augmented Human Lab</small></span></div>
+      <div class="person"><span class="av" aria-hidden="true">Y</span><span><b>Yize</b><small>Augmented Human Lab</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="network" aria-labelledby="net-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">Network</p>
+      <div>
+        <h2 id="net-title">Universities, communities and industry</h2>
+        <p class="lede">The Hub connects Sri Lanka's universities with the disability community, global academic partners and industry, under one advisory board.</p>
+      </div>
+    </div>
+    <div class="unis" aria-label="University network">
+      <span class="uni">University of Moratuwa</span>
+      <span class="uni">University of Colombo</span>
+      <span class="uni">University of Peradeniya</span>
+      <span class="uni">University of Sri Jayewardenepura</span>
+      <span class="uni">University of Kelaniya</span>
+      <span class="uni">and more</span>
+    </div>
+    <div class="net">
+      <div class="col">
+        <h3>Community</h3>
+        <p style="color:var(--muted);margin-top:8px">We work with schools and national bodies serving people with disabilities, including:</p>
+        <ul>
+          <li>"Ayati" National Centre for Children with Disabilities</li>
+          <li>Ceylon School for the Deaf and Blind</li>
+          <li>Centre for Education of Hearing Impaired Children</li>
+          <li>National Secretariat for Persons with Disabilities</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Academic</h3>
+        <p style="color:var(--muted);margin-top:8px">Capacity building with leading universities worldwide through:</p>
+        <ul>
+          <li>Internships</li>
+          <li>Faculty exchanges</li>
+          <li>PhD scholarships</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Industry and philanthropy</h3>
+        <p style="color:var(--muted);margin-top:8px">Companies and foundations support the Hub through:</p>
+        <ul>
+          <li>CSR projects</li>
+          <li>Contributions to the endowment fund</li>
+          <li>In-kind technology and expertise</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="involve" id="involve" aria-labelledby="inv-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">Get involved</p>
+      <div>
+        <h2 id="inv-title">Help us start now</h2>
+        <p class="lede">We are looking for funders, collaborators and talented people who want technology to open doors for people with disabilities in Sri Lanka.</p>
+      </div>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <h3>Fund</h3>
+        <p>Sponsor a project, partner on CSR, or contribute to the endowment that will sustain the Hub's core team.</p>
+      </div>
+      <div class="way">
+        <h3>Collaborate</h3>
+        <p>Universities, schools and disability organisations: co-design and test projects with us, or host an exchange.</p>
+      </div>
+      <div class="way">
+        <h3>Join</h3>
+        <p>Students and researchers: join a project team, apply for an internship, or take part in our monthly update sessions.</p>
+      </div>
+    </div>
+    <div class="contact">
+      <a class="btn primary" href="mailto:hello@assistiveaugmentation.org">Contact us</a>
+      <span>hello@assistiveaugmentation.org</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Assistive Augmentation Hub for Disability Innovation · Sri Lanka</span>
+    <span>Mentored by the Augmented Human Lab · Designed accessibility-first</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('tsize'), r=document.documentElement;
+  function set(on){r.classList.toggle('big',on);b.setAttribute('aria-pressed',on?'true':'false');}
+  try{ if(localStorage.getItem('aah-big')==='1') set(true); }catch(e){}
+  b.addEventListener('click',function(){
+    var on=!r.classList.contains('big'); set(on);
+    try{ localStorage.setItem('aah-big',on?'1':'0'); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
