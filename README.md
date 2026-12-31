@@ -5,6 +5,7 @@ Single-page website for the Assistive Augmentation Hub for Disability Innovation
 ## Files
 - `index.html` — the whole site: HTML, CSS and a small script for the "Larger text" toggle. No build step, no dependencies.
   Fonts load from Google Fonts (Atkinson Hyperlegible for body text, Bricolage Grotesque for headings).
+- `images/people/` — team photos, 192×192 JPEG. Anyone without a photo shows initials.
 - `preview/` — screenshots of the page on desktop and mobile.
 
 ## Editing
@@ -13,8 +14,8 @@ light and dark themes are both defined there. Each page section is a `<section>`
 `about`, `focus`, `flagship`, `projects`, `people`, `network`, `involve`.
 
 ## Hosting
-Upload `index.html` to any static host, e.g.:
+Upload `index.html` and the `images/` folder to any static host, e.g.:
 - GitHub Pages: push to a repo, enable Pages, add a CNAME for your domain.
 - Netlify / Cloudflare Pages: drag and drop the folder.
-- A university web server: copy the file into the public web directory.
+- A university web server: copy the files into the public web directory.
 Then point assistiveaugmentation.org (and .lk) at the host.
